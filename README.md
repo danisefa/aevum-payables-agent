@@ -5,6 +5,9 @@ built for **Aevum Builder Challenge #1** (DoraHacks, organizer QDay).
 Deadline: **11 Dec 2026, 15:00 WIB**. Prizes: $800 / $500 / $200 USDT.
 Entry is free; testnet only — nothing here touches mainnet.
 
+**Repo:** <https://github.com/danisefa/aevum-payables-agent>
+**Hackathon:** <https://dorahacks.io/hackathon/qday>
+
 ## The problem
 
 AI agents already do work for people, but paying for that work is still
@@ -188,7 +191,7 @@ Network values are verified and already in `frontend/config.js`
 - [x] 27 Foundry tests passing (`forge test`)
 - [x] Working frontend (`frontend/`, no build step)
 - [ ] Demo video (3–5 min, see plan below)
-- [ ] Public GitHub repo (this repo) linked in the DoraHacks submission
+- [x] Public GitHub repo: <https://github.com/danisefa/aevum-payables-agent>
 - [ ] Submit at <https://dorahacks.io/hackathon/qday> before
       **11 Dec 2026, 15:00 WIB**
 
