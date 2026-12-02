@@ -1,0 +1,13 @@
+# Build outputs and caches
+/out/
+/cache/
+/broadcast/
+
+# Secrets — deploy/*.txt holds private keys (deployer, merchant, agent).
+# NEVER commit these. deploy/*.sh and deployment.json are safe to commit.
+deploy/*.txt
+
+# Local env / OS files
+.env
+.env.*
+.DS_Store

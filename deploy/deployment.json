@@ -1,0 +1,7 @@
+{
+  "network": "QDay Aevum Testnet",
+  "chainId": 44005,
+  "contract": "0x3364c82dE7934b5014B9f4aDB43B1EB204198d3C",
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "explorer": "https://explorer-test.qday.info/address/0x3364c82dE7934b5014B9f4aDB43B1EB204198d3C"
+}

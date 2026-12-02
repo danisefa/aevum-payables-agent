@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aevum Payables Agent</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px; line-height: 1.5; color: #111827; }
+    h1 { font-size: 1.6rem; margin-bottom: 0; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+    .muted { color: #6b7280; }
+    #status { padding: 10px 12px; background: #f3f4f6; border-radius: 8px; min-height: 1.2em; margin: 16px 0; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+    .card h3 { margin: 0 0 6px; }
+    .card p { margin: 2px 0; }
+    .actions { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+    label { display: block; margin: 8px 0 2px; font-weight: 600; font-size: 0.9rem; }
+    input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+    button { padding: 8px 16px; border: none; border-radius: 6px; background: #111827; color: #fff; cursor: pointer; margin-top: 10px; }
+    button:disabled { background: #9ca3af; cursor: default; }
+    button.secondary { background: #6b7280; }
+    button.danger { background: #b91c1c; }
+    ul { padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Aevum Payables Agent</h1>
+  <p class="muted">Stablecoin payables for humans and AI agents on the Aevum testnet (tUSD8).
+  Create an invoice, pay it, or let a scoped agent pay it for you — with a spend cap and an expiry you control.</p>
+
+  <div id="status">Not connected.</div>
+
+  <button id="connectBtn">Connect wallet</button>
+  <button id="refreshBtn" class="secondary">Refresh</button>
+  <p>Balance: <strong id="balance">—</strong></p>
+
+  <h2>Invoices (<span id="invoiceCount">0 invoice</span>)</h2>
+  <div id="invoiceList"><p>Connect your wallet to load invoices.</p></div>
+
+  <h2>Create invoice</h2>
+  <label for="invPayer">Payer address (who should pay)</label>
+  <input id="invPayer" type="text" placeholder="0x…">
+  <label for="invPayee">Payee address (who receives tUSD8)</label>
+  <input id="invPayee" type="text" placeholder="0x…">
+  <label for="invAmount">Amount (tUSD8)</label>
+  <input id="invAmount" type="number" min="0" step="any" placeholder="e.g. 25.50">
+  <label for="invMemo">Memo</label>
+  <input id="invMemo" type="text" placeholder="e.g. API credits — November">
+  <label for="invDue">Due date</label>
+  <input id="invDue" type="datetime-local">
+  <button id="createBtn">Create invoice</button>
+
+  <h2>Agent allowance</h2>
+  <p class="muted">Authorize an AI agent address to pay your invoices, up to a total cap,
+  until an expiry you set. Revoke any time. The agent can never spend more than the cap.</p>
+  <label for="agentAddress">Agent address</label>
+  <input id="agentAddress" type="text" placeholder="0x…">
+  <label for="agentCap">Spend cap (tUSD8, total)</label>
+  <input id="agentCap" type="number" min="0" step="any" placeholder="e.g. 100">
+  <label for="agentExpiry">Expiry</label>
+  <input id="agentExpiry" type="datetime-local">
+  <p id="allowanceInfo" class="muted">Masukkan alamat agent untuk melihat allowance.</p>
+  <button id="authorizeBtn">Authorize agent</button>
+  <button id="revokeBtn" class="danger">Revoke agent</button>
+
+  <h2>Transaction history</h2>
+  <p class="muted">Read from the contract's own events, so every hash below is on-chain.</p>
+  <ul id="historyList"><li>Connect your wallet to load history.</li></ul>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6/dist/ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
